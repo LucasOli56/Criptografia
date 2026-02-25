@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --terminal-bg: #0a0e0f;
+  --terminal-green: #00d000;
+  --terminal-green-light: #22ff44;
+  --terminal-green-dim: #008800;
+  --terminal-text: #e8e8e8;
+  --accent-cyan: #00ffff;
+}
+html,
+body {
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  font-family: "Courier New", monospace;
+  background: linear-gradient(135deg, #000000 0%, #0a0e0f 100%);
+  color: var(--terminal-green-light);
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.container {
+  width: 100%;
+  height: 100vh;
+  background: var(--terminal-bg);
+  border: none;
+  border-radius: 0;
+  box-shadow:
+    0 0 30px rgba(0, 208, 0, 0.3),
+    inset 0 0 20px rgba(0, 208, 0, 0.05);
+  padding: 24px;
+  overflow-y: auto;
+}
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  border-bottom: none;
+  padding-bottom: 16px;
+}
+.terminal-header {
+  font-size: 12px;
+  color: var(--terminal-green-dim);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+h1 {
+  margin: 8px 0;
+  font-size: 28px;
+  color: var(--terminal-green-light);
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  letter-spacing: 1px;
+}
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--terminal-green-dim);
+  text-transform: uppercase;
+}
+.panel {
+  background: rgba(0, 208, 0, 0.03);
+  border: none;
+  border-radius: 3px;
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+.panel:hover {
+  background: rgba(0, 208, 0, 0.08);
+  border: none;
+}
+.panel-title {
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: var(--terminal-green-light);
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.password-section {
+  margin-bottom: 20px;
+}
+.password-input {
+  width: 100%;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 2px;
+  color: var(--terminal-green-light);
+  font-family: inherit;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.password-input:focus {
+  outline: none;
+  border: none;
+  background: rgba(0, 208, 0, 0.05);
+  box-shadow: 0 0 8px rgba(0, 208, 0, 0.3);
+}
+.info-text {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--terminal-green-dim);
+}
+label {
+  display: block;
+  color: var(--terminal-green);
+  font-size: 12px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  border-radius: 2px;
+  color: var(--terminal-green-light);
+  font-family: inherit;
+  font-size: 12px;
+  min-height: 160px;
+  resize: vertical;
+  transition: all 0.2s;
+}
+textarea:focus {
+  outline: none;
+  border: none;
+  background: rgba(0, 208, 0, 0.05);
+  box-shadow: 0 0 8px rgba(0, 208, 0, 0.3);
+}
+textarea::selection {
+  background: rgba(0, 208, 0, 0.4);
+  color: inherit;
+}
+.row {
+  display: flex;
+  gap: 16px;
+}
+.col {
+  flex: 1;
+}
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.btn {
+  padding: 10px 16px;
+  border: none;
+  background: rgba(0, 208, 0, 0.08);
+  color: var(--terminal-green-light);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.btn:hover {
+  background: rgba(0, 208, 0, 0.15);
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 208, 0, 0.4);
+}
+.btn:active {
+  transform: scale(0.98);
+  box-shadow: inset 0 0 5px rgba(0, 208, 0, 0.5);
+}
+.btn-encrypt {
+  border: none;
+  color: #00ff00;
+}
+.btn-decrypt {
+  border: none;
+  color: #00ff00;
+}
+.btn-copy {
+  border: none;
+  color: var(--accent-cyan);
+}
+.btn-copy:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+.file-input-wrapper {
+  position: relative;
+  margin-bottom: 12px;
+}
+#fileInput {
+  display: none;
+}
+.file-label {
+  display: block;
+  padding: 12px;
+  background: rgba(0, 208, 0, 0.08);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  font-size: 12px;
+}
+.file-label:hover {
+  background: rgba(0, 208, 0, 0.15);
+  border: none;
+}
+#fileInput:focus + .file-label {
+  border: none;
+  box-shadow: 0 0 8px rgba(0, 208, 0, 0.3);
+}
+.file-name {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--terminal-green-dim);
+}
+.footer {
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: none;
+  text-align: center;
+}
+.terminal-line {
+  display: block;
+  font-size: 11px;
+  color: var(--terminal-green-dim);
+  margin-bottom: 6px;
+}
+.footer small {
+  font-size: 10px;
+  color: var(--terminal-green-dim);
+}
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .button-group {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+  }
+  h1 {
+    font-size: 20px;
+  }
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #00d000 #0a0e0f;
+}
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 208, 0, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: #00d000;
+  border-radius: 6px;
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22ff44;
+  background-clip: content-box;
+}

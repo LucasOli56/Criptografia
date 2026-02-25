@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Criptografia — Encrypt / Decrypt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="terminal-header">$ CRIPTOGRAFIA</div>
+        <h1>🔐 AES-GCM + PBKDF2</h1>
+        <p class="subtitle">Sistema de criptografia com chave derivada</p>
+      </header>
+
+      <section class="panel password-section">
+        <div class="panel-title">🔑 CHAVE MESTRE</div>
+        <input
+          id="password"
+          type="password"
+          placeholder="Digite uma senha forte..."
+          class="password-input"
+        />
+        <small class="info-text"
+          >Sua senha será usada para gerar a chave de criptografia</small
+        >
+      </section>
+
+      <section class="panel text-section">
+        <div class="panel-title">📝 MODO TEXTO</div>
+        <div class="row">
+          <div class="col">
+            <label for="plaintext">ENTRADA</label>
+            <textarea
+              id="plaintext"
+              placeholder="Cole seu texto aqui..."
+            ></textarea>
+          </div>
+          <div class="col">
+            <label for="ciphertext">SAÍDA (base64)</label>
+            <textarea
+              id="ciphertext"
+              placeholder="Resultado aparecerá aqui..."
+              readonly
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="encryptBtn" class="btn btn-encrypt">
+            ⬆ CRIPTOGRAFAR
+          </button>
+          <button id="decryptBtn" class="btn btn-decrypt">
+            ⬇ DESCRIPTOGRAFAR
+          </button>
+          <button id="copyBtn" class="btn btn-copy">📋 COPIAR</button>
+        </div>
+      </section>
+
+      <section class="panel file-section">
+        <div class="panel-title">📁 MODO ARQUIVO</div>
+        <div class="file-input-wrapper">
+          <input id="fileInput" type="file" />
+          <label for="fileInput" class="file-label"
+            >Selecione um arquivo...</label
+          >
+          <span class="file-name" id="fileName"
+            >Nenhum arquivo selecionado</span
+          >
+        </div>
+
+        <div class="button-group">
+          <button id="encryptFileBtn" class="btn btn-encrypt">
+            ⬆ CRIPTOGRAFAR ARQUIVO
+          </button>
+          <button id="decryptFileBtn" class="btn btn-decrypt">
+            ⬇ DESCRIPTOGRAFAR ARQUIVO
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="terminal-line">
+          > Algoritmo: AES-GCM 256-bit | Derivação: PBKDF2-SHA-256 (150k
+          iterações)
+        </div>
+        <small
+          >⚠ Para fins educacionais. Revise parâmetros antes de usar em
+          produção.</small
+        >
+      </footer>
+    </main>
+
+    <script src="js/script.js" defer></script>
+  </body>
+</html>
